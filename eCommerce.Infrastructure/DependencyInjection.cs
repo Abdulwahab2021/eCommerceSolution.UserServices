@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using eCommerce.Core.RepositoryContracts;
+using eCommerce.Infrastructure.Repositories;
+using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,9 +17,12 @@ namespace eCommerce.Infrastructure
         //extension method to add infrastructure services to the dependenc injection container
         public static IServiceCollection AddInfrastructure(this IServiceCollection services)
         {
+
+            services.AddSingleton<IUserRepository, UserRepository>();
             return services;
             //Add services to the IOC container 
             //Infrastructure services often  includes data acess or caching and low level components
+            
         }
 
     }
