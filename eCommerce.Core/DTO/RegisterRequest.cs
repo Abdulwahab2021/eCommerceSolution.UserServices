@@ -6,6 +6,6 @@ using System.Threading.Tasks;
 
 namespace eCommerce.Core.DTO
 {
-    public class RegisterRequest(string? Email,string? Password,string? PersonName , GenderOptions? Gender);
+    public record RegisterRequest(string? Email,string? Password,string? PersonName , GenderOptions? Gender);
     
 }
